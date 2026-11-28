@@ -143,10 +143,7 @@ export async function DELETE(request: Request) {
   const parsedTimestamp = new Date(timestamp);
 
   if (Number.isNaN(parsedTimestamp.getTime())) {
-    return new OrtixError(
-      "bad_request:api",
-      "Invalid timestamp."
-    ).toResponse();
+    return new OrtixError("bad_request:api", "Invalid timestamp.").toResponse();
   }
 
   const documentsDeleted = await deleteDocumentsByIdAfterTimestamp({
